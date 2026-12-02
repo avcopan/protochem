@@ -65,6 +65,9 @@ addopts = [
     "--cov-report=term-missing",
     "--cov-report=html",
 ]
+markers = [
+    "slow: skipped by the pre-commit hook (CI runs them)",
+]
 
 # Pytest-cov configurations
 [tool.coverage.run]

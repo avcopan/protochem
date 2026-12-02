@@ -163,7 +163,7 @@ publish-crates = "cargo publish --locked"
 # Initiate release
 version = "tbump current-version"
 changelog = { cmd = "keepachangelog release {{ version }}", args=["version"] }
-release = "tbump"
+release = { cmd = "tbump", depends-on = ["test-lowest"] }  # the hook skips test-lowest
 # Update against template changes (see scripts/copier-update.sh)
 copier-update = "./scripts/copier-update.sh"
 # Toggle Git hooks on/off
